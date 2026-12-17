@@ -12,7 +12,7 @@ O desafio pedia um relatório mais elaborado em cima da base Financial Sample, c
 |---|---|
 | **De onde parti** | Planilha `Financial Sample.xlsx` (700 linhas de vendas por segmento, país e produto, set/2013 a dez/2014) |
 | **O que construí** | Relatório com 2 páginas (Vendas e Lucro), 4 botões que trocam visuais por indicadores, botão de imagem que limpa o filtro de período e navegação lateral entre as páginas |
-| **O que o relatório mostrou** | O governo traz 44% das vendas, mas 67% do lucro. O Enterprise vende US$ 19,6 mi e ainda assim dá prejuízo de US$ 615 mil. O último trimestre de 2014 foi o de maior lucro (US$ 4,4 mi) |
+| **O que o relatório mostrou** | O governo traz 44% das vendas, mas 67% do lucro. As grandes empresas compram US$ 19,6 mi e ainda assim dão prejuízo de US$ 615 mil. O Paseo é o produto que mais dá lucro (US$ 4,8 mi) |
 | **Como sei que os números estão certos** | Uma consulta DAX compara nove números do relatório com a soma direta da planilha (todos batem), e um teste em Python confere os campos, os botões e as tabelas deste README |
 
 > Base pública de exemplo da Microsoft. Os dados são fictícios.
@@ -27,7 +27,7 @@ Os botões no canto de dois gráficos trocam o visual sem sair da página: o seg
 
 ![Página 1 com os visuais alternativos](docs/img/pagina-1-alternativa.png)
 
-**Página 2 — Lucro.** Cartões de lucro, margem e vendas, uma árvore de decomposição que abre o lucro por país, segmento e produto, uma cascata com o lucro somado trimestre a trimestre e as barras de lucro por segmento. O filtro de ano fica em botões no topo.
+**Página 2 — Lucro.** Cartões de lucro e margem, uma árvore de decomposição que abre o lucro por país, segmento e produto, uma cascata que mostra como cada segmento soma (ou tira) do lucro total e o lucro por produto. O filtro de ano fica em botões no topo.
 
 ![Página 2](docs/img/pagina-2.png)
 
@@ -48,7 +48,9 @@ No Power BI Desktop, os botões precisam de Ctrl + clique. No modo de leitura, o
 
 - **Cartões sem repetição.** No relatório da aula, o cartão de descontos aparece duas vezes. Aqui são cinco medidas diferentes: Vendas, Unidades vendidas, Descontos, Custo e Lucro.
 - **Medidas explícitas.** As medidas ficam na tabela `_Medidas`, cada uma com descrição. Os visuais não usam a soma automática das colunas.
-- **Lucro por segmento em barras, não em treemap.** O treemap não desenha valor negativo, e o prejuízo do Enterprise sumiria do gráfico.
+- **Lucro por segmento em cascata, não em treemap.** O treemap não desenha valor negativo, e o prejuízo das grandes empresas sumiria do gráfico. Na cascata, ele aparece como a única barra que desce, em laranja.
+- **Tudo em português.** A planilha vem em inglês. Segmentos, países e nomes de campo são traduzidos no Power Query, para o relatório não misturar idiomas.
+- **Cores com significado.** Um tema próprio (`TemaRelatorio.json`) segue o azul-marinho e o verde-azulado da página. O laranja fica reservado para prejuízo.
 - **Visuais nativos.** A aula usa dois visuais da AppSource (Chiclet Slicer e Radar Chart). Aqui o filtro de ano é o segmentador nativo em botões, e o radar deu lugar às barras de lucro por segmento. Quem abrir o arquivo não precisa instalar nada.
 
 ## Tratamento dos dados
@@ -57,7 +59,9 @@ Feito no Power Query:
 
 - A coluna de vendas vem da planilha como `" Sales"`, com um espaço no começo, e é renomeada para `Sales`.
 - Cada coluna recebe o tipo certo (texto, número, data).
-- Duas colunas novas: **Mês** (primeiro dia do mês, para o eixo do gráfico de área) e **Trimestre** (por exemplo, "2014 T4", ordenada por ano e trimestre, para a cascata).
+- Uma coluna nova, **Mês** (primeiro dia do mês), para o eixo do gráfico de área.
+- Segmentos e países são traduzidos (Government vira Governo, Enterprise vira Grandes empresas, e assim por diante), e as colunas que aparecem no relatório ganham nome em português (Segmento, País, Produto, Data, Ano).
+- As colunas de valor (vendas, custo, lucro…) ficam escondidas. O relatório usa só as medidas.
 
 ## Conferência dos números
 
@@ -73,11 +77,11 @@ Soma direta da planilha. O arquivo `powerbi/conferencia.dax` compara esses valor
 
 | Segmento | Vendas (US$) | Lucro (US$) |
 |---|---:|---:|
-| Government | 52.504.260,67 | 11.388.173,17 |
-| Small Business | 42.427.918,50 | 4.143.168,50 |
-| Enterprise | 19.611.694,38 | -614.545,62 |
-| Midmarket | 2.381.883,08 | 660.103,07 |
-| Channel Partners | 1.800.593,64 | 1.316.803,14 |
+| Governo (Government) | 52.504.260,67 | 11.388.173,17 |
+| Pequenas empresas (Small Business) | 42.427.918,50 | 4.143.168,50 |
+| Grandes empresas (Enterprise) | 19.611.694,38 | -614.545,62 |
+| Médias empresas (Midmarket) | 2.381.883,08 | 660.103,07 |
+| Parceiros de canal (Channel Partners) | 1.800.593,64 | 1.316.803,14 |
 
 ## Publicação
 

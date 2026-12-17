@@ -13,9 +13,9 @@ VAR Comparacao =
                 { "Custo", 101832648 },
                 { "Lucro", 16893702.26 },
                 { "Vendas 2014", 92311094.75 },
-                { "Vendas Government", 52504260.67 },
-                { "Lucro Enterprise", -614545.62 },
-                { "Lucro 2014 T4", 4412352.02 }
+                { "Vendas Governo", 52504260.67 },
+                { "Lucro Grandes empresas", -614545.62 },
+                { "Lucro Paseo", 4797437.95 }
             }
         ),
         "Relatório",
@@ -26,10 +26,10 @@ VAR Comparacao =
                 "Descontos", [Descontos],
                 "Custo", [Custo],
                 "Lucro", [Lucro],
-                "Vendas 2014", CALCULATE ( [Vendas], financials[Year] = 2014 ),
-                "Vendas Government", CALCULATE ( [Vendas], financials[Segment] = "Government" ),
-                "Lucro Enterprise", CALCULATE ( [Lucro], financials[Segment] = "Enterprise" ),
-                "Lucro 2014 T4", CALCULATE ( [Lucro], financials[Trimestre] = "2014 T4" )
+                "Vendas 2014", CALCULATE ( [Vendas], financials[Ano] = 2014 ),
+                "Vendas Governo", CALCULATE ( [Vendas], financials[Segmento] = "Governo" ),
+                "Lucro Grandes empresas", CALCULATE ( [Lucro], financials[Segmento] = "Grandes empresas" ),
+                "Lucro Paseo", CALCULATE ( [Lucro], financials[Produto] = "Paseo" )
             )
     )
 RETURN
