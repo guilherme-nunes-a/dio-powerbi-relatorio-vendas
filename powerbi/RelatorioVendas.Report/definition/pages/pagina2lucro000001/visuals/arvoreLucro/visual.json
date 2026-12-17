@@ -41,11 +41,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Country"
+                  "Property": "País"
                 }
               },
-              "queryRef": "financials.Country",
-              "nativeQueryRef": "Country",
+              "queryRef": "financials.País",
+              "nativeQueryRef": "País",
               "active": true
             },
             {
@@ -56,11 +56,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Segment"
+                  "Property": "Segmento"
                 }
               },
-              "queryRef": "financials.Segment",
-              "nativeQueryRef": "Segment",
+              "queryRef": "financials.Segmento",
+              "nativeQueryRef": "Segmento",
               "active": false
             },
             {
@@ -71,11 +71,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Product"
+                  "Property": "Produto"
                 }
               },
-              "queryRef": "financials.Product",
-              "nativeQueryRef": "Product",
+              "queryRef": "financials.Produto",
+              "nativeQueryRef": "Produto",
               "active": false
             }
           ]
@@ -90,20 +90,20 @@
         "levels": [
           {
             "queryRefs": [
-              "financials.Country"
+              "financials.País"
             ],
             "isCollapsed": true,
             "isPinned": true
           },
           {
             "queryRefs": [
-              "financials.Segment"
+              "financials.Segmento"
             ],
             "isCollapsed": true
           },
           {
             "queryRefs": [
-              "financials.Product"
+              "financials.Produto"
             ],
             "isCollapsed": true
           }

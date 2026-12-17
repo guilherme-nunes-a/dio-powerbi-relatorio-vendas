@@ -1,0 +1,19 @@
+{
+  "name": "Relatório de vendas",
+  "dataColors": [
+    "#2A9D8F",
+    "#1F2A44",
+    "#E9A23B",
+    "#7A8CA8",
+    "#5BC0B0",
+    "#3D5A80",
+    "#9AA5B1",
+    "#B8C4D6"
+  ],
+  "good": "#2A9D8F",
+  "bad": "#D65D3A",
+  "neutral": "#9AA5B1",
+  "foreground": "#1F2A44",
+  "background": "#FFFFFF",
+  "tableAccent": "#2A9D8F"
+}

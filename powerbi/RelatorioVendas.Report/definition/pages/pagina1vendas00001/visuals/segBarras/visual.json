@@ -23,11 +23,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Segment"
+                  "Property": "Segmento"
                 }
               },
-              "queryRef": "financials.Segment",
-              "nativeQueryRef": "Segment",
+              "queryRef": "financials.Segmento",
+              "nativeQueryRef": "Segmento",
               "active": true
             }
           ]

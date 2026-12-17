@@ -23,11 +23,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "Data"
                 }
               },
-              "queryRef": "financials.Date",
-              "nativeQueryRef": "Date",
+              "queryRef": "financials.Data",
+              "nativeQueryRef": "Data",
               "active": true
             }
           ]

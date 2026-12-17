@@ -9,6 +9,15 @@
         "page": "2.3.1"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TemaRelatorio.json",
+      "reportVersionAtImport": {
+        "visual": "2.15.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -46,6 +55,11 @@
           "name": "limpar-filtro.png",
           "path": "limpar-filtro.png",
           "type": "Image"
+        },
+        {
+          "name": "TemaRelatorio.json",
+          "path": "TemaRelatorio.json",
+          "type": "CustomTheme"
         }
       ]
     }

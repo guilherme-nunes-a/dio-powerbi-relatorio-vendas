@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "lucroSegmento",
+  "name": "lucroProduto",
   "position": {
     "x": 696,
     "y": 464,
@@ -23,11 +23,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Segment"
+                  "Property": "Produto"
                 }
               },
-              "queryRef": "financials.Segment",
-              "nativeQueryRef": "Segment",
+              "queryRef": "financials.Produto",
+              "nativeQueryRef": "Produto",
               "active": true
             }
           ]
@@ -61,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A9D8F'"
+                      "Value": "'#1F2A44'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lucro por segmento (o Enterprise dá prejuízo)'"
+                  "Value": "'Lucro por produto'"
                 }
               }
             },

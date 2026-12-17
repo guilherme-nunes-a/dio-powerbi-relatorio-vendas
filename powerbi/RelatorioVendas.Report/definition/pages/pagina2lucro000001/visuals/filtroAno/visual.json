@@ -23,11 +23,11 @@
                       "Entity": "financials"
                     }
                   },
-                  "Property": "Year"
+                  "Property": "Ano"
                 }
               },
-              "queryRef": "financials.Year",
-              "nativeQueryRef": "Year",
+              "queryRef": "financials.Ano",
+              "nativeQueryRef": "Ano",
               "active": true
             }
           ]

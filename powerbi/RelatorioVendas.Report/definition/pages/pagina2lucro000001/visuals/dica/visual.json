@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "dica",
   "position": {
-    "x": 812,
+    "x": 576,
     "y": 104,
     "z": 9,
     "height": 88,
-    "width": 452
+    "width": 688
   },
   "visual": {
     "visualType": "textbox",
