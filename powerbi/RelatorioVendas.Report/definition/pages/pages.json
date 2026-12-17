@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "pagina1vendas00001",
+    "pagina2lucro000001"
+  ],
+  "activePageName": "pagina1vendas00001"
+}
