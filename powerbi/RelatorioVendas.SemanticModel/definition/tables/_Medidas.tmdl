@@ -1,0 +1,54 @@
+table _Medidas
+	lineageTag: ae9cab2a-f740-5ec6-bdb0-850b1057ee65
+
+	/// Vendas líquidas (já com desconto).
+	measure Vendas = SUM ( financials[Sales] )
+		formatString: \$#,0
+		lineageTag: e95cd392-a150-5007-9e6a-d23a0dc05f8b
+
+	/// Quantidade de unidades vendidas.
+	measure 'Unidades vendidas' = SUM ( financials[Units Sold] )
+		formatString: #,0
+		lineageTag: 6a1c1522-dec3-5b44-b2ad-9f6a670086c0
+
+	/// Vendas menos o custo dos produtos vendidos (COGS).
+	measure Lucro = SUM ( financials[Profit] )
+		formatString: \$#,0
+		lineageTag: 04ade947-7675-5323-9dc8-e03ef87b3843
+
+	/// Vendas brutas divididas pelas unidades. Somar o preço de cada linha, como na aula, não tem significado.
+	measure 'Preço médio de venda' = DIVIDE ( SUM ( financials[Gross Sales] ), [Unidades vendidas] )
+		formatString: \$#,0.00
+		lineageTag: 5ec8255a-d55e-511e-a5b4-aa0d25304f9d
+
+	/// Parte das vendas que vira lucro.
+	measure 'Margem %' = DIVIDE ( [Lucro], [Vendas] )
+		formatString: 0.0%
+		lineageTag: fa37b043-9e17-5e4e-b1ef-135da234e7b4
+
+	/// Descontos concedidos sobre as vendas brutas.
+	measure Descontos = SUM ( financials[Discounts] )
+		formatString: \$#,0
+		lineageTag: 858c132c-e3e9-5b65-bc11-2e2630f33b0e
+
+	/// Custo dos produtos vendidos (COGS).
+	measure Custo = SUM ( financials[COGS] )
+		formatString: \$#,0
+		lineageTag: a3ed5b13-69d2-5e28-9efd-09910bd8054c
+
+	column Coluna
+		dataType: string
+		isHidden
+		lineageTag: 0c6843c4-d860-5082-aa90-2ed8762d4163
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Coluna]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Coluna", BLANK () )
+
+	annotation PBI_ResultType = Table
+

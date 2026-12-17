@@ -1,0 +1,195 @@
+table financials
+	lineageTag: 331a227a-1b4b-5b30-ab9e-2b14c5ccbe21
+
+	column Segment
+		dataType: string
+		lineageTag: b20130e1-ca26-558d-88d9-22b380788fe3
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 82e723af-1b92-57cd-a67f-8a0f9541c8c9
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 2c3ea042-583a-531a-989a-32553004c07c
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: c9a01add-964b-5210-9cbf-13a1e3951d93
+		summarizeBy: none
+		sourceColumn: Discount Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 7b911162-9165-55cd-baaf-6639efc15845
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Manufacturing Price'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8f3ac654-6a43-5bf3-acd8-952d58f767c9
+		summarizeBy: sum
+		sourceColumn: Manufacturing Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sale Price'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e118c703-c5fd-5e5b-a091-a09a730675dd
+		summarizeBy: sum
+		sourceColumn: Sale Price
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Sales'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7d83402c-8c28-530b-b91e-b41e101a7952
+		summarizeBy: sum
+		sourceColumn: Gross Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discounts
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b6b10dd-c9f9-5d41-ac87-ed7b0597c8a1
+		summarizeBy: sum
+		sourceColumn: Discounts
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b09afbc7-f1c4-58b1-8ed3-984a21260d6c
+		summarizeBy: sum
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column COGS
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46319b59-a9fd-583e-a3f7-d34e26ea44e0
+		summarizeBy: sum
+		sourceColumn: COGS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 660e7050-0537-56cb-8034-d4bd2f63182c
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2d915399-2abc-5825-9117-94b48b9caf5b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4b35ce77-9858-5d9d-95bc-1d128f19d9bd
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: bec6cadb-194a-5c69-8226-4b70f6e6a475
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d696650-14e0-5ef7-8fe2-d48553f3568d
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: dateTime
+		formatString: mmm/yy
+		lineageTag: dd128db5-64ab-5831-b201-c7f8301f5ff1
+		summarizeBy: none
+		sourceColumn: Mês
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Trimestre
+		dataType: string
+		lineageTag: 1674e445-9210-5197-959b-d9facfdd1a78
+		summarizeBy: none
+		sourceColumn: Trimestre
+		sortByColumn: 'Trimestre Ordem'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trimestre Ordem'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a3b854f-6528-5643-bc29-a86566d69ade
+		summarizeBy: none
+		sourceColumn: Trimestre Ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition financials = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(PastaProjeto & "dados\Financial Sample.xlsx"), null, true),
+				    Tabela = Fonte{[Item = "financials", Kind = "Table"]}[Data],
+				    // a planilha traz a coluna de vendas como " Sales", com espaço no começo
+				    #"Sales renomeada" = Table.RenameColumns(Tabela, {{" Sales", "Sales"}}),
+				    #"Tipos definidos" = Table.TransformColumnTypes(#"Sales renomeada", {{"Segment", type text}, {"Country", type text}, {"Product", type text}, {"Discount Band", type text}, {"Units Sold", type number}, {"Manufacturing Price", type number}, {"Sale Price", type number}, {"Gross Sales", type number}, {"Discounts", type number}, {"Sales", type number}, {"COGS", type number}, {"Profit", type number}, {"Date", type date}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Year", Int64.Type}}, "en-US"),
+				    // mês e trimestre para os gráficos de linha do tempo e de cascata
+				    #"Mês" = Table.AddColumn(#"Tipos definidos", "Mês", each Date.StartOfMonth([Date]), type date),
+				    #"Trimestre" = Table.AddColumn(#"Mês", "Trimestre", each Text.From([Year]) & " T" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    #"Trimestre Ordem" = Table.AddColumn(#"Trimestre", "Trimestre Ordem", each [Year] * 10 + Date.QuarterOfYear([Date]), Int64.Type)
+				in
+				    #"Trimestre Ordem"
+
+	annotation PBI_ResultType = Table
+
